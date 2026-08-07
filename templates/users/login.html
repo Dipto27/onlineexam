@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card" style="max-width: 400px; margin: 4rem auto;">
+    <h2 style="text-align: center;">Welcome Back</h2>
+    <p style="text-align: center; margin-bottom: 2rem;">Log in to access your portal</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Login</button>
+    </form>
+    
+    <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem;">
+        Don't have an account? <a href="{% url 'register' %}" style="color: var(--primary);">Register here</a>
+    </p>
+</div>
+{% endblock %}

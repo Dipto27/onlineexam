@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card" style="margin-top: 2rem;">
+    <h2>Student Dashboard</h2>
+    <p>Welcome, {{ user.username }}! Here you can view and take your exams.</p>
+    
+    <div class="grid" style="margin-top: 2rem;">
+        <div class="glass-card">
+            <h3>Available Exams</h3>
+            <p>You have 3 exams pending.</p>
+            <button class="btn btn-primary" style="margin-top: 1rem;">View Exams</button>
+        </div>
+        <div class="glass-card">
+            <h3>Your Results</h3>
+            <p>View past exam results and grades.</p>
+            <button class="btn" style="background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); color: white; margin-top: 1rem;">View Results</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

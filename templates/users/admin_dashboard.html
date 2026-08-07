@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card" style="margin-top: 2rem;">
+    <h2>Admin Dashboard</h2>
+    <p>Welcome, System Administrator {{ user.username }}.</p>
+    
+    <div class="grid" style="margin-top: 2rem;">
+        <div class="glass-card">
+            <h3>User Management</h3>
+            <p>Approve teachers, manage student accounts, and view system logs.</p>
+            <a href="{% url 'admin:index' %}" class="btn btn-primary" style="margin-top: 1rem;">Open Django Admin</a>
+        </div>
+        <div class="glass-card">
+            <h3>System Settings</h3>
+            <p>Configure portal settings and backups.</p>
+            <button class="btn" style="background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); color: white; margin-top: 1rem;">Settings</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

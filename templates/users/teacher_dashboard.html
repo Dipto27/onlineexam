@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card" style="margin-top: 2rem;">
+    <h2>Teacher Dashboard</h2>
+    <p>Welcome, Professor {{ user.username }}. Manage your exams and students here.</p>
+    
+    <div class="grid" style="margin-top: 2rem;">
+        <div class="glass-card">
+            <h3>Create Exam</h3>
+            <p>Design a new multiple-choice or subjective exam.</p>
+            <button class="btn btn-primary" style="margin-top: 1rem;">+ New Exam</button>
+        </div>
+        <div class="glass-card">
+            <h3>Active Exams</h3>
+            <p>Manage currently running exams and view submissions.</p>
+            <button class="btn" style="background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); color: white; margin-top: 1rem;">Manage Exams</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
