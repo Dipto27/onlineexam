@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card" style="margin-top: 2rem;">
+    <h2>Available Exams</h2>
+    <p>Select an exam below to begin. Once started, you cannot pause.</p>
+    
+    <div style="margin-top: 2rem;">
+        {% if exams %}
+            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                <tr style="border-bottom: 1px solid var(--glass-border); text-align: left;">
+                    <th style="padding: 1rem;">Title</th>
+                    <th style="padding: 1rem;">Teacher</th>
+                    <th style="padding: 1rem;">Actions</th>
+                </tr>
+                {% for exam in exams %}
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                    <td style="padding: 1rem;">{{ exam.title }}</td>
+                    <td style="padding: 1rem;">{{ exam.teacher.username }}</td>
+                    <td style="padding: 1rem;">
+                        <a href="{% url 'student_exam_take' exam.id %}" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Take Exam</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p style="color: var(--text-muted); font-style: italic;">No pending exams available.</p>
+        {% endif %}
+    </div>
+    <a href="{% url 'dashboard' %}" class="btn" style="margin-top: 2rem; background: rgba(255,255,255,0.1); color: white;">&larr; Back to Dashboard</a>
+</div>
+{% endblock %}

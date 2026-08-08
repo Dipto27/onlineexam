@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card" style="margin-top: 2rem;">
+    <h2>Add Questions to: {{ exam.title }}</h2>
+    
+    <div style="margin-top: 2rem; padding: 2rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+        <h3>New Question</h3>
+        <form method="post">
+            {% csrf_token %}
+            <div style="margin-bottom: 1.5rem;">
+                {{ q_form.as_p }}
+            </div>
+            
+            <h4>Choices (Check the box for the correct answer)</h4>
+            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                {% for c_form in c_forms %}
+                <div style="padding: 1rem; border: 1px solid var(--glass-border); border-radius: 8px;">
+                    {{ c_form.as_p }}
+                </div>
+                {% endfor %}
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="margin-top: 2rem;">Save Question & Add Another</button>
+            <a href="{% url 'teacher_exam_list' %}" class="btn" style="margin-left: 1rem; background: rgba(255,255,255,0.1); color: white;">Done</a>
+        </form>
+    </div>
+
+    <div style="margin-top: 3rem;">
+        <h3>Existing Questions ({{ exam.questions.count }})</h3>
+        <ul style="list-style-type: none; margin-top: 1rem;">
+            {% for question in exam.questions.all %}
+            <li style="padding: 1rem; border-bottom: 1px solid var(--glass-border);">
+                <strong>{{ question.text }}</strong> ({{ question.marks }} marks)
+                <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+                    {% for choice in question.choices.all %}
+                    <li style="{% if choice.is_correct %}color: #4ade80; font-weight: bold;{% else %}color: var(--text-muted);{% endif %}">
+                        {{ choice.text }} {% if choice.is_correct %} (Correct) {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

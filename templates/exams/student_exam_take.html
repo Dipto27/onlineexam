@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card" style="margin-top: 2rem;">
+    <h2>{{ exam.title }}</h2>
+    <p>{{ exam.description }}</p>
+    
+    <form method="post" style="margin-top: 2rem;">
+        {% csrf_token %}
+        
+        {% for question in questions %}
+        <div style="margin-bottom: 2rem; padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 8px;">
+            <h4>{{ forloop.counter }}. {{ question.text }} <span style="font-size: 0.8rem; color: var(--text-muted);">({{ question.marks }} marks)</span></h4>
+            
+            <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                {% for choice in question.choices.all %}
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="radio" name="question_{{ question.id }}" value="{{ choice.id }}" required>
+                    <span>{{ choice.text }}</span>
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+        
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary">Submit Exam</button>
+            <a href="{% url 'student_exam_list' %}" class="btn" style="background: rgba(255,255,255,0.1); color: white;">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

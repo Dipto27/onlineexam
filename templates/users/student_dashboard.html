@@ -8,13 +8,13 @@
     <div class="grid" style="margin-top: 2rem;">
         <div class="glass-card">
             <h3>Available Exams</h3>
-            <p>You have 3 exams pending.</p>
-            <button class="btn btn-primary" style="margin-top: 1rem;">View Exams</button>
+            <p>View and take new exams assigned by teachers.</p>
+            <a href="{% url 'student_exam_list' %}" class="btn btn-primary" style="margin-top: 1rem;">View Exams</a>
         </div>
         <div class="glass-card">
             <h3>Your Results</h3>
             <p>View past exam results and grades.</p>
-            <button class="btn" style="background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); color: white; margin-top: 1rem;">View Results</button>
+            <a href="{% url 'student_results' %}" class="btn" style="background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); color: white; margin-top: 1rem; display: inline-block;">View Results</a>
         </div>
     </div>
 </div>
