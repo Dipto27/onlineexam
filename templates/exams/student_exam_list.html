@@ -1,37 +1,32 @@
 {% extends 'base.html' %}
-{% block title %}Available Exams - ExamPortal{% endblock %}
 
 {% block content %}
-<div class="page-header">
-    <div>
-        <h1 class="page-title">Available Exams</h1>
-        <p class="page-subtitle">Select an exam below to begin</p>
+<div class="glass-card" style="margin-top: 2rem;">
+    <h2>Available Exams</h2>
+    <p>Select an exam below to begin. Once started, you cannot pause.</p>
+    
+    <div style="margin-top: 2rem;">
+        {% if exams %}
+            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                <tr style="border-bottom: 1px solid var(--glass-border); text-align: left;">
+                    <th style="padding: 1rem;">Title</th>
+                    <th style="padding: 1rem;">Teacher</th>
+                    <th style="padding: 1rem;">Actions</th>
+                </tr>
+                {% for exam in exams %}
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                    <td style="padding: 1rem;">{{ exam.title }}</td>
+                    <td style="padding: 1rem;">{{ exam.teacher.username }}</td>
+                    <td style="padding: 1rem;">
+                        <a href="{% url 'student_exam_take' exam.id %}" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Take Exam</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p style="color: var(--text-muted); font-style: italic;">No pending exams available.</p>
+        {% endif %}
     </div>
-    <div style="display: flex; gap: 0.75rem; align-items: center;">
-        <form method="get" style="display: flex; gap: 0.4rem;">
-            <input type="text" name="q" value="{{ query }}" placeholder="Search exams..." style="width: 200px;">
-            <button type="submit" class="btn btn-secondary btn-sm">Search</button>
-        </form>
-        <a href="{% url 'student_results' %}" class="btn btn-secondary btn-sm">My Results</a>
-    </div>
+    <a href="{% url 'dashboard' %}" class="btn" style="margin-top: 2rem; background: rgba(255,255,255,0.1); color: white;">&larr; Back to Dashboard</a>
 </div>
-
-{% if exams %}
-    <div class="grid grid-2">
-        {% for exam in exams %}
-            <div class="card">
-                <div style="display: flex; justify-content: space-between; align-items: start; gap: 1rem;">
-                    <h2 class="card-title">{{ exam.title }}</h2>
-                    <span class="badge badge-primary">{{ exam.questions.count }} Qs</span>
-                </div>
-                <p style="color: var(--text-muted); font-size: 0.92rem; margin: 0.25rem 0 1.25rem;">{{ exam.description }}</p>
-                <a href="{% url 'student_exam_take' exam.id %}" class="btn btn-primary btn-sm">Start Exam</a>
-            </div>
-        {% endfor %}
-    </div>
-{% else %}
-    <div class="card" style="text-align: center; padding: 3rem;">
-        <p style="color: var(--text-muted);">No available exams right now. Check back later!</p>
-    </div>
-{% endif %}
 {% endblock %}

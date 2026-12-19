@@ -1,55 +1,21 @@
 {% extends 'base.html' %}
-{% block title %}Admin Dashboard - ExamPortal{% endblock %}
 
 {% block content %}
-<div class="page-header">
-    <div>
-        <h1 class="page-title">Admin Dashboard</h1>
-        <p class="page-subtitle">Platform-wide overview and management</p>
-    </div>
-    <a href="/admin/" class="btn btn-primary">Django Admin</a>
-</div>
-
-<div class="grid grid-3" style="margin-bottom: 2rem;">
-    <div class="stat-card">
-        <div class="stat-label">Total Exams</div>
-        <div class="stat-value">{{ total_exams }}</div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-label">Total Questions</div>
-        <div class="stat-value">{{ total_questions }}</div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-label">Total Submissions</div>
-        <div class="stat-value">{{ total_submissions }}</div>
-    </div>
-</div>
-
-<div class="card">
-    <h2 class="card-title">Recent Exams</h2>
-    {% if recent_exams %}
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Title</th>
-                        <th>Teacher</th>
-                        <th>Created</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for exam in recent_exams %}
-                    <tr>
-                        <td><strong>{{ exam.title }}</strong></td>
-                        <td>{{ exam.teacher.username }}</td>
-                        <td>{{ exam.created_at|date:"M d, Y" }}</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+<div class="glass-card" style="margin-top: 2rem;">
+    <h2>Admin Dashboard</h2>
+    <p>Welcome, System Administrator {{ user.username }}.</p>
+    
+    <div class="grid" style="margin-top: 2rem;">
+        <div class="glass-card">
+            <h3>User Management</h3>
+            <p>Approve teachers, manage student accounts, and view system logs.</p>
+            <a href="{% url 'admin:index' %}" class="btn btn-primary" style="margin-top: 1rem;">Open Django Admin</a>
         </div>
-    {% else %}
-        <p style="color: var(--text-muted);">No exams on the platform yet.</p>
-    {% endif %}
+        <div class="glass-card">
+            <h3>System Settings</h3>
+            <p>Configure portal settings and backups.</p>
+            <button class="btn" style="background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); color: white; margin-top: 1rem;">Settings</button>
+        </div>
+    </div>
 </div>
 {% endblock %}

@@ -4,52 +4,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Examination Portal{% endblock %}</title>
+    <title>{% block title %}Exam Portal{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'base.css' %}">
 </head>
 <body>
     <nav class="navbar">
-        <div class="navbar-inner">
-            <a href="{% if user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'login' %}{% endif %}" class="brand">
-                Examination Portal
-            </a>
-            <div class="nav-links">
-                {% if user.is_authenticated %}
-                    <a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a>
-                    {% if user.is_teacher %}
-                        <a href="{% url 'teacher_exam_list' %}" class="nav-link">My Exams</a>
-                        <a href="{% url 'teacher_exam_create' %}" class="nav-link">Create Exam</a>
-                    {% elif user.is_student %}
-                        <a href="{% url 'student_exam_list' %}" class="nav-link">Available Exams</a>
-                        <a href="{% url 'student_results' %}" class="nav-link">My Results</a>
-                    {% endif %}
-                    <span style="font-size: 0.85rem; color: #cbd5e1;">{{ user.username }}</span>
-                    <form method="post" action="{% url 'logout' %}" style="display:inline;">
-                        {% csrf_token %}
-                        <button type="submit" class="btn btn-secondary btn-sm">Sign Out</button>
-                    </form>
-                {% else %}
-                    <a href="{% url 'login' %}" class="nav-link">Sign In</a>
-                    <a href="{% url 'register' %}" class="btn btn-secondary btn-sm">Register</a>
-                {% endif %}
-            </div>
+        <div class="brand">UniExam</div>
+        <div class="nav-links">
+            {% if user.is_authenticated %}
+                {% if user.is_student %}<span class="role-badge">Student</span>{% endif %}
+                {% if user.is_teacher %}<span class="role-badge">Teacher</span>{% endif %}
+                {% if user.is_admin %}<span class="role-badge">Admin</span>{% endif %}
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+                <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" style="background:none;border:none;color:inherit;cursor:pointer;font:inherit;padding:0;">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
         </div>
     </nav>
-
-    <main class="container">
-        {% if messages %}
-            {% for message in messages %}
-                <div class="alert">{{ message }}</div>
-            {% endfor %}
-        {% endif %}
+    <div class="container animate-fade-in">
         {% block content %}{% endblock %}
-    </main>
-
-    <footer style="border-top: 1px solid var(--border); background: var(--surface); margin-top: 3rem; padding: 1.25rem 1.5rem; font-size: 0.85rem; color: var(--text-muted);">
-        <div style="max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
-            <span><strong>Examination Portal</strong> &mdash; Academic Assessment System</span>
-            <span>All submissions are automatically graded and recorded.</span>
-        </div>
-    </footer>
+    </div>
 </body>
 </html>
