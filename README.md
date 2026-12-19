@@ -1,72 +1,95 @@
-# 🎓 University Exam Portal
+# University Online Examination Portal
 
-![Django Version](https://img.shields.io/badge/Django-6.1-092E20?style=for-the-badge&logo=django&logoColor=white)
-![Python Version](https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![UI](https://img.shields.io/badge/UI-Glassmorphism-FF4154?style=for-the-badge)
+A Django-based web application for managing and taking online university examinations, supporting student, teacher, and administrator roles.
 
-An end-to-end, robust online exam portal built with Django. Designed with a premium, responsive, and animated user interface using modern Vanilla CSS (Glassmorphism).
+## Features
 
-## ✨ Features
+- **Role-Based Access Control**: Separate dashboards and permissions for students, teachers, and administrators (`users.CustomUser`).
+- **Teacher Workflows**:
+  - Create and delete examinations with configurable duration, pass marks, and optional start/end schedule (`start_time`, `end_time`).
+  - Add and delete multiple-choice questions and answer choices.
+  - View student submissions, pass/fail counts, and export exam results as CSV.
+- **Student Workflows**:
+  - Browse and search available examinations.
+  - Take timed examinations with server-side schedule enforcement and atomic submission handling.
+  - Duplicate submission prevention (enforced both in views and at the database level via `UniqueConstraint`).
+  - View personal submission history and per-question answer breakdown.
+- **JSON API Endpoints**:
+  - `/exams/api/exams/` — List available exams.
+  - `/exams/api/exams/<exam_id>/` — Retrieve exam details and questions.
+  - `/exams/api/results/` — Retrieve the authenticated student's results.
 
-- **Role-Based Access Control:** Secure and distinct views for Students, Teachers, and Administrators.
-- **Teacher Dashboard:** Create, manage, and grade multiple-choice or subjective exams easily.
-- **Student Dashboard:** Browse available exams, participate seamlessly, and track results and grades.
-- **Admin Dashboard:** Centralized user management and system settings configuration.
-- **Premium UI/UX:** Stunning glassmorphism design with smooth CSS micro-animations, vibrant gradients, and fully responsive layouts.
+## Technology Stack
 
-## 🚀 Getting Started
+- **Backend**: Python 3.12+, Django 4.2.16
+- **Frontend**: Django Templates, HTML, CSS, JavaScript
+- **Database**: SQLite (default for local development), PostgreSQL-compatible via environment variables
+- **Static Files / WSGI**: WhiteNoise, Gunicorn
 
-Follow these instructions to get a copy of the project up and running on your local machine for development and testing.
+## Project Structure
 
-### Prerequisites
+```text
+onlineexam/
+├── exam_portal/          # Django project settings, URLs, WSGI
+├── exams/                # Exam, Question, Choice, Submission models, views, forms, tests
+├── users/                # CustomUser model, authentication, role-based dashboards
+├── templates/            # HTML templates for auth, dashboards, and exams
+├── static/               # CSS assets
+├── .github/workflows/    # GitHub Actions CI workflow
+├── .env.example          # Environment variable template
+├── requirements.txt      # Python dependencies
+└── manage.py
+```
 
-You need Python installed on your system.
+## Local Setup
 
-### Installation
-
-1. **Clone the repository:**
+1. **Clone the repository**:
    ```bash
    git clone https://github.com/Dipto27/onlineexam.git
    cd onlineexam
    ```
 
-2. **Create a virtual environment:**
+2. **Create and activate a virtual environment**:
    ```bash
-   python3 -m venv venv
-   source venv/bin/activate  # On Windows use `venv\Scripts\activate`
+   python3 -m venv .venv
+   source .venv/bin/activate
    ```
 
-3. **Install dependencies:**
+3. **Install dependencies**:
    ```bash
-   pip install django
+   pip install -r requirements.txt
    ```
 
-4. **Run migrations:**
+4. **Configure environment variables** (optional for local SQLite development):
+   ```bash
+   cp .env.example .env
+   ```
+
+5. **Apply database migrations**:
    ```bash
    python manage.py migrate
    ```
 
-5. **Start the development server:**
+6. **Run the development server**:
    ```bash
    python manage.py runserver
    ```
 
-6. **Access the portal:**
-   Open your browser and navigate to `http://127.0.0.1:8000/`
+## Running Tests
 
-## 🎨 UI Preview
+```bash
+python manage.py check
+python manage.py test
+```
 
-The portal features a dark-themed, glassmorphism UI. Key design elements include:
-- Blur backdrops and translucent cards.
-- Gradient typography and animated backgrounds.
-- Fluid transitions and hover effects for enhanced interactivity.
+## Contributing
 
-## 🛠️ Technology Stack
+Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
-- **Backend:** Python, Django
-- **Frontend:** HTML5, Custom Vanilla CSS, JavaScript
-- **Database:** SQLite (Default, configurable for PostgreSQL)
+## Security
 
-## 📄 License
+Please report security vulnerabilities responsibly as described in [SECURITY.md](SECURITY.md).
 
-This project is open-source and available for educational purposes.
+## License
+
+This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.

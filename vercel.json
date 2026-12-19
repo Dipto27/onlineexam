@@ -1,0 +1,14 @@
+{
+  "builds": [
+    {
+      "src": "exam_portal/wsgi.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "exam_portal/wsgi.py"
+    }
+  ]
+}

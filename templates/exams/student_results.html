@@ -1,30 +1,49 @@
 {% extends 'base.html' %}
+{% block title %}My Results - ExamPortal{% endblock %}
 
 {% block content %}
-<div class="glass-card" style="margin-top: 2rem;">
-    <h2>Your Results</h2>
-    <p>View your past exam submissions and scores.</p>
-    
-    <div style="margin-top: 2rem;">
-        {% if submissions %}
-            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
-                <tr style="border-bottom: 1px solid var(--glass-border); text-align: left;">
-                    <th style="padding: 1rem;">Exam Title</th>
-                    <th style="padding: 1rem;">Submitted At</th>
-                    <th style="padding: 1rem;">Score</th>
-                </tr>
-                {% for submission in submissions %}
-                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                    <td style="padding: 1rem;">{{ submission.exam.title }}</td>
-                    <td style="padding: 1rem;">{{ submission.submitted_at|date:"M d, Y h:i A" }}</td>
-                    <td style="padding: 1rem; font-weight: bold; color: #4ade80;">{{ submission.score }}</td>
-                </tr>
-                {% endfor %}
-            </table>
-        {% else %}
-            <p style="color: var(--text-muted); font-style: italic;">You haven't submitted any exams yet.</p>
-        {% endif %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">My Results</h1>
+        <p class="page-subtitle">Your completed exam scores and submission history</p>
     </div>
-    <a href="{% url 'dashboard' %}" class="btn" style="margin-top: 2rem; background: rgba(255,255,255,0.1); color: white;">&larr; Back to Dashboard</a>
+    <a href="{% url 'student_exam_list' %}" class="btn btn-primary">Browse Exams</a>
+</div>
+
+<div class="card">
+    {% if submissions %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Exam</th>
+                        <th>Score</th>
+                        <th>Status</th>
+                        <th>Submitted</th>
+                        <th>Review</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sub in submissions %}
+                    <tr>
+                        <td><strong>{{ sub.exam.title }}</strong></td>
+                        <td><span class="badge badge-primary">{{ sub.score }} pts</span></td>
+                        <td>
+                            {% if sub.passed %}
+                                <span class="badge badge-success">Passed</span>
+                            {% else %}
+                                <span class="badge" style="background: var(--danger-soft); color: var(--danger);">Failed</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ sub.submitted_at|date:"M d, Y H:i" }}</td>
+                        <td><a href="{% url 'student_submission_detail' sub.id %}" class="btn btn-secondary btn-sm">View Answers</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p style="color: var(--text-muted);">You haven't submitted any exams yet.</p>
+    {% endif %}
 </div>
 {% endblock %}

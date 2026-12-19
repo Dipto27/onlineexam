@@ -1,32 +1,41 @@
 {% extends 'base.html' %}
+{% block title %}My Exams - ExamPortal{% endblock %}
 
 {% block content %}
-<div class="glass-card" style="margin-top: 2rem;">
-    <h2>Your Exams</h2>
-    <p>Manage the exams you have created.</p>
-    
-    <div style="margin-top: 2rem;">
-        {% if exams %}
-            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
-                <tr style="border-bottom: 1px solid var(--glass-border); text-align: left;">
-                    <th style="padding: 1rem;">Title</th>
-                    <th style="padding: 1rem;">Created At</th>
-                    <th style="padding: 1rem;">Actions</th>
-                </tr>
-                {% for exam in exams %}
-                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                    <td style="padding: 1rem;">{{ exam.title }}</td>
-                    <td style="padding: 1rem;">{{ exam.created_at|date:"M d, Y" }}</td>
-                    <td style="padding: 1rem;">
-                        <a href="{% url 'teacher_question_add' exam.id %}" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Add Questions</a>
-                    </td>
-                </tr>
-                {% endfor %}
-            </table>
-        {% else %}
-            <p style="color: var(--text-muted); font-style: italic;">You haven't created any exams yet.</p>
-        {% endif %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">My Exams</h1>
+        <p class="page-subtitle">Create, manage, and add questions to your exams</p>
     </div>
-    <a href="{% url 'dashboard' %}" class="btn" style="margin-top: 2rem; background: rgba(255,255,255,0.1); color: white;">&larr; Back to Dashboard</a>
+    <a href="{% url 'teacher_exam_create' %}" class="btn btn-primary">+ Create New Exam</a>
 </div>
+
+{% if exams %}
+    <div class="grid grid-2">
+        {% for exam in exams %}
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: start; gap: 1rem;">
+                    <div>
+                        <h2 class="card-title">{{ exam.title }}</h2>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0 0 1rem;">{{ exam.description|truncatewords:25 }}</p>
+                    </div>
+                    <span class="badge badge-primary">{{ exam.questions.count }} Qs</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                    <a href="{% url 'teacher_question_add' exam.id %}" class="btn btn-primary btn-sm">Manage Questions</a>
+                    <a href="{% url 'teacher_exam_submissions' exam.id %}" class="btn btn-secondary btn-sm">Submissions ({{ exam.submissions.count }})</a>
+                    <form method="post" action="{% url 'teacher_exam_delete' exam.id %}" style="display: inline;" onsubmit="return confirm('Delete this exam?');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card" style="text-align: center; padding: 3rem;">
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">You haven't created any exams yet.</p>
+        <a href="{% url 'teacher_exam_create' %}" class="btn btn-primary">Create Your First Exam</a>
+    </div>
+{% endif %}
 {% endblock %}

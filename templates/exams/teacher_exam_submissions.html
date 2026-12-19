@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Submissions - {{ exam.title }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">{{ exam.title }} &mdash; Submissions</h1>
+        <p class="page-subtitle">Pass mark: {{ exam.pass_marks }} pts &bull; Total submissions: {{ submissions|length }} &bull; Passed: {{ passed_count }}</p>
+    </div>
+    <a href="{% url 'teacher_exam_list' %}" class="btn btn-secondary">Back to Exams</a>
+</div>
+
+<div class="card">
+    {% if submissions %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Score</th>
+                        <th>Status</th>
+                        <th>Submitted</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sub in submissions %}
+                    <tr>
+                        <td><strong>{{ sub.student.username }}</strong></td>
+                        <td>{{ sub.score }} / {{ exam.total_marks }}</td>
+                        <td>
+                            {% if sub.passed %}
+                                <span class="badge badge-success">Passed</span>
+                            {% else %}
+                                <span class="badge" style="background: var(--danger-soft); color: var(--danger);">Failed</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ sub.submitted_at|date:"M d, Y H:i" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p style="color: var(--text-muted);">No students have submitted this exam yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Result Review - {{ submission.exam.title }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">{{ submission.exam.title }}</h1>
+        <p class="page-subtitle">Submitted on {{ submission.submitted_at|date:"M d, Y H:i" }}</p>
+    </div>
+    <div style="display: flex; gap: 0.75rem; align-items: center;">
+        {% if submission.passed %}
+            <span class="badge badge-success">PASSED</span>
+        {% else %}
+            <span class="badge" style="background: var(--danger-soft); color: var(--danger);">FAILED</span>
+        {% endif %}
+        <span class="badge badge-primary">Score: {{ submission.score }} / {{ submission.exam.total_marks }}</span>
+        <a href="{% url 'student_results' %}" class="btn btn-secondary btn-sm">All Results</a>
+    </div>
+</div>
+
+{% for ans in answers %}
+    <div class="card" style="margin-bottom: 1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+            <strong>{{ forloop.counter }}. {{ ans.question.text }}</strong>
+            {% if ans.is_correct %}
+                <span class="badge badge-success">+{{ ans.question.marks }} pts</span>
+            {% else %}
+                <span class="badge" style="background: var(--danger-soft); color: var(--danger);">0 / {{ ans.question.marks }} pts</span>
+            {% endif %}
+        </div>
+        <div style="font-size: 0.9rem; color: var(--text-muted);">
+            <div>Your answer: <strong>{% if ans.selected_choice %}{{ ans.selected_choice.text }}{% else %}Not answered{% endif %}</strong></div>
+            {% for c in ans.question.choices.all %}
+                {% if c.is_correct %}
+                    <div style="color: var(--success);">Correct answer: <strong>{{ c.text }}</strong></div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+{% empty %}
+    <div class="card">
+        <p style="color: var(--text-muted);">Detailed answer breakdown is not available for this older submission.</p>
+    </div>
+{% endfor %}
+{% endblock %}

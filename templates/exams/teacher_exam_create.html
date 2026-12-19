@@ -1,15 +1,31 @@
 {% extends 'base.html' %}
+{% block title %}Create Exam - ExamPortal{% endblock %}
 
 {% block content %}
-<div class="glass-card" style="max-width: 600px; margin: 2rem auto;">
-    <h2>Create New Exam</h2>
-    <p style="margin-bottom: 2rem;">Fill out the details to create a new exam.</p>
-    
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Create New Exam</h1>
+        <p class="page-subtitle">Set up the exam title and description, then add questions</p>
+    </div>
+    <a href="{% url 'teacher_exam_list' %}" class="btn btn-secondary">Back to Exams</a>
+</div>
+
+<div class="card" style="max-width: 640px;">
     <form method="post">
         {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Create Exam</button>
-        <a href="{% url 'dashboard' %}" class="btn" style="margin-left: 1rem; background: rgba(255,255,255,0.1); color: white;">Cancel</a>
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <div class="alert alert-error" style="margin-top: 0.35rem;">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <div style="display: flex; gap: 0.75rem; margin-top: 1.25rem;">
+            <button type="submit" class="btn btn-primary">Create Exam</button>
+            <a href="{% url 'teacher_exam_list' %}" class="btn btn-secondary">Cancel</a>
+        </div>
     </form>
 </div>
 {% endblock %}

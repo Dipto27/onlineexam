@@ -1,21 +1,62 @@
 {% extends 'base.html' %}
+{% block title %}Teacher Dashboard - ExamPortal{% endblock %}
 
 {% block content %}
-<div class="glass-card" style="margin-top: 2rem;">
-    <h2>Teacher Dashboard</h2>
-    <p>Welcome, Professor {{ user.username }}. Manage your exams and students here.</p>
-    
-    <div class="grid" style="margin-top: 2rem;">
-        <div class="glass-card">
-            <h3>Create Exam</h3>
-            <p>Design a new multiple-choice or subjective exam.</p>
-            <a href="{% url 'teacher_exam_create' %}" class="btn btn-primary" style="margin-top: 1rem;">+ New Exam</a>
-        </div>
-        <div class="glass-card">
-            <h3>Active Exams</h3>
-            <p>Manage currently running exams and view submissions.</p>
-            <a href="{% url 'teacher_exam_list' %}" class="btn" style="background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); color: white; margin-top: 1rem; display: inline-block;">Manage Exams</a>
-        </div>
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Teacher Dashboard</h1>
+        <p class="page-subtitle">Manage your exams, questions, and student submissions</p>
     </div>
+    <a href="{% url 'teacher_exam_create' %}" class="btn btn-primary">+ Create Exam</a>
+</div>
+
+<div class="grid grid-3" style="margin-bottom: 2rem;">
+    <div class="stat-card">
+        <div class="stat-label">Total Exams</div>
+        <div class="stat-value">{{ total_exams }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Total Questions</div>
+        <div class="stat-value">{{ total_questions }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Student Submissions</div>
+        <div class="stat-value">{{ total_submissions }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="page-header" style="margin-bottom: 1rem;">
+        <h2 class="card-title" style="margin: 0;">Recent Exams</h2>
+        <a href="{% url 'teacher_exam_list' %}" class="btn btn-secondary btn-sm">View All</a>
+    </div>
+    {% if recent_exams %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Questions</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for exam in recent_exams %}
+                    <tr>
+                        <td><strong>{{ exam.title }}</strong></td>
+                        <td><span class="badge badge-primary">{{ exam.questions.count }}</span></td>
+                        <td>{{ exam.created_at|date:"M d, Y" }}</td>
+                        <td>
+                            <a href="{% url 'teacher_question_add' exam.id %}" class="btn btn-secondary btn-sm">Add Questions</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p style="color: var(--text-muted);">No exams created yet. <a href="{% url 'teacher_exam_create' %}">Create your first exam</a>.</p>
+    {% endif %}
 </div>
 {% endblock %}

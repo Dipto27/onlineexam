@@ -1,21 +1,69 @@
 {% extends 'base.html' %}
+{% block title %}Student Dashboard - ExamPortal{% endblock %}
 
 {% block content %}
-<div class="glass-card" style="margin-top: 2rem;">
-    <h2>Student Dashboard</h2>
-    <p>Welcome, {{ user.username }}! Here you can view and take your exams.</p>
-    
-    <div class="grid" style="margin-top: 2rem;">
-        <div class="glass-card">
-            <h3>Available Exams</h3>
-            <p>View and take new exams assigned by teachers.</p>
-            <a href="{% url 'student_exam_list' %}" class="btn btn-primary" style="margin-top: 1rem;">View Exams</a>
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Student Dashboard</h1>
+        <p class="page-subtitle">Take available exams and track your scores</p>
+    </div>
+    <a href="{% url 'student_exam_list' %}" class="btn btn-primary">Browse Exams</a>
+</div>
+
+<div class="grid grid-3" style="margin-bottom: 2rem;">
+    <div class="stat-card">
+        <div class="stat-label">Available Exams</div>
+        <div class="stat-value">{{ available_count }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Completed Exams</div>
+        <div class="stat-value">{{ completed_count }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Average Score</div>
+        <div class="stat-value">{{ avg_score }}</div>
+    </div>
+</div>
+
+<div class="grid grid-2">
+    <div class="card">
+        <div class="page-header" style="margin-bottom: 1rem;">
+            <h2 class="card-title" style="margin: 0;">Available Exams</h2>
+            <a href="{% url 'student_exam_list' %}" class="btn btn-secondary btn-sm">View All</a>
         </div>
-        <div class="glass-card">
-            <h3>Your Results</h3>
-            <p>View past exam results and grades.</p>
-            <a href="{% url 'student_results' %}" class="btn" style="background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); color: white; margin-top: 1rem; display: inline-block;">View Results</a>
+        {% if available_exams %}
+            {% for exam in available_exams %}
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid var(--border);">
+                    <div>
+                        <strong>{{ exam.title }}</strong>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">{{ exam.questions.count }} questions</div>
+                    </div>
+                    <a href="{% url 'student_exam_take' exam.id %}" class="btn btn-primary btn-sm">Start</a>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p style="color: var(--text-muted);">No new exams available right now.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <div class="page-header" style="margin-bottom: 1rem;">
+            <h2 class="card-title" style="margin: 0;">Recent Results</h2>
+            <a href="{% url 'student_results' %}" class="btn btn-secondary btn-sm">View All</a>
         </div>
+        {% if recent_submissions %}
+            {% for sub in recent_submissions %}
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid var(--border);">
+                    <div>
+                        <strong>{{ sub.exam.title }}</strong>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">{{ sub.submitted_at|date:"M d, Y" }}</div>
+                    </div>
+                    <span class="badge badge-success">Score: {{ sub.score }}</span>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p style="color: var(--text-muted);">You haven't completed any exams yet.</p>
+        {% endif %}
     </div>
 </div>
 {% endblock %}
